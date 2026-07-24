@@ -207,7 +207,7 @@ AI 협업: GPT(기획) · Claude MCP(운영) · Cursor(개발·배포)
 
 <div align="center">
   <a href="https://github.com/DamingoKim">
-    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
+    <img src="https://images.seeklogo.com/logo-png/30/2/github-logo-png_seeklogo-304612.png" alt="GitHub" height="28"/>
   </a>
   &nbsp;
   <a href="https://www.blue-stone.kr">
