@@ -1,7 +1,7 @@
-# Odoo Custom Addons — 인턴십 · 실무 포트폴리오
+# BlueStoneSolutions 인턴십 · 실무 포트폴리오
 
 **Odoo ERP 커스텀 모듈**을 설계·개발한 포트폴리오입니다.  
-Python ORM, PostgreSQL, Odoo 프레임워크로 비즈니스 워크플로우를 분석하고 기능으로 구현했습니다.
+Python ORM, PostgreSQL, Odoo ERP 프레임워크로 비즈니스 워크플로우를 분석하고 기능으로 구현했습니다.
 
 > ⚠️ **고지 / Disclaimer**  
 > 회사 내부·고객 프로젝트 소스 코드는 보안 및 상업적 목적의 자산이므로 **코드는 포함하지 않습니다.**  
