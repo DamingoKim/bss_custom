@@ -3,7 +3,7 @@
 Blue Stone Solutions 인턴십 교육 단계에서 개발한 **Odoo ERP 커스텀 모듈** 모음입니다.  
 Python ORM, PostgreSQL, Odoo 프레임워크를 활용해 실제 비즈니스 워크플로우를 분석하고, 그에 맞는 기능을 직접 설계·구현했습니다.
 
-> **고지 / Disclaimer**  
+> ⚠️ **고지 / Disclaimer**  
 > 회사 내부 소스 코드(GitLab)는 보안 및 상업적 목적의 자산이므로 외부에 공개할 수 없습니다.  
 > **본 저장소의 파일들은 오로지 인턴십 트레이닝(교육·실습) 목적으로 구성된 학습용 결과물**이며,  
 > 실제 상용 서비스·고객 프로젝트에 배포된 내부 소스와는 별개입니다.
@@ -23,13 +23,13 @@ Python ORM, PostgreSQL, Odoo 프레임워크를 활용해 실제 비즈니스 �
 
 ---
 
-## 프로젝트 소개
+## 📌 프로젝트 소개
 
 본 저장소는 Odoo 19 환경에서 동작하는 커스텀 애드온들의 **학습·실습 결과물**입니다.  
 표준 Odoo 모듈(CRM, Sales, Purchase, Inventory, Accounting, Approvals 등)을 확장하거나,  
 비즈니스 요구사항에 맞춘 신규 애플리케이션을 처음부터 만들어 보며 ERP 커스터마이징 역량을 쌓았습니다.
 
-### 학습 목표
+### 🎯 학습 목표
 
 - Odoo 모듈 구조(`models`, `views`, `security`, `data`, `wizards`, `reports`) 이해 및 구현
 - Python ORM을 통한 데이터 모델링·비즈니스 로직 작성
@@ -43,7 +43,7 @@ Python ORM, PostgreSQL, Odoo 프레임워크를 활용해 실제 비즈니스 �
 
 ---
 
-## 기술 스택
+## 🛠️ 기술 스택
 
 | 구분 | 기술 |
 |------|------|
@@ -56,9 +56,9 @@ Python ORM, PostgreSQL, Odoo 프레임워크를 활용해 실제 비즈니스 �
 
 ---
 
-## 모듈 목록
+## 📂 모듈 목록
 
-### 1. 기초 · 학습용 애플리케이션
+### 1️⃣ 기초 · 학습용 애플리케이션
 
 | 모듈 | 설명 |
 |------|------|
@@ -67,7 +67,7 @@ Python ORM, PostgreSQL, Odoo 프레임워크를 활용해 실제 비즈니스 �
 | `bss_student_access_right` | 학생 모듈용 Record Rule / Access Right 확장 |
 | `prototype` | 브랜치·메인 관계 테스트용 프로토타입 모듈 |
 
-### 2. 영업 · CRM
+### 2️⃣ 영업 · CRM
 
 | 모듈 | 설명 |
 |------|------|
@@ -76,13 +76,13 @@ Python ORM, PostgreSQL, Odoo 프레임워크를 활용해 실제 비즈니스 �
 | `crm_opp_automation` | CRM Opportunity 자동화 및 설정(Settings) 연동 |
 | `crm_opp_kanban` | Opportunity Kanban 뷰 확장 (KPI·자동화 모듈과 연동) |
 
-### 3. 구매 · 결재
+### 3️⃣ 구매 · 결재
 
 | 모듈 | 설명 |
 |------|------|
 | `purchase_approval` | 구매 주문 다단계 결재 워크플로우, 결재 설정, 크론 |
 
-### 4. 재고 · 제품
+### 4️⃣ 재고 · 제품
 
 | 모듈 | 설명 |
 |------|------|
@@ -90,7 +90,7 @@ Python ORM, PostgreSQL, Odoo 프레임워크를 활용해 실제 비즈니스 �
 | `product_export` | 제품 데이터 Import/Export 위자드 |
 | `product_tag_variation` | 템플릿·변형(variant)별 제품 태그 적용 제어 |
 
-### 5. 자산 관리
+### 5️⃣ 자산 관리
 
 | 모듈 | 설명 |
 |------|------|
@@ -100,7 +100,7 @@ Python ORM, PostgreSQL, Odoo 프레임워크를 활용해 실제 비즈니스 �
 | `asset_report` | 자산 요약 PDF/리포트 |
 | `transfer_asset` | `account_asset` 기반 자산 이전(Transfer) 위자드 |
 
-### 6. 회계
+### 6️⃣ 회계
 
 | 모듈 | 설명 |
 |------|------|
@@ -108,7 +108,7 @@ Python ORM, PostgreSQL, Odoo 프레임워크를 활용해 실제 비즈니스 �
 
 ---
 
-## 디렉터리 구조 (일반 모듈)
+## 🗂️ 디렉터리 구조 (일반 모듈)
 
 ```
 모듈명/
@@ -153,7 +153,7 @@ Python ORM, PostgreSQL, Odoo 프레임워크를 활용해 실제 비즈니스 �
 
 ---
 
-## 핵심 역량 (이 프로젝트를 통해)
+## 핵심 역량
 
 1. **기업 운영 프로세스 · 모듈 간 상호작용**  
    CRM·영업·구매/결재·재고·회계·자산 등 ERP 업무 흐름을 이해하고,  
@@ -175,7 +175,7 @@ Python ORM, PostgreSQL, Odoo 프레임워크를 활용해 실제 비즈니스 �
 
 ---
 
-## 환경
+## ⚙️ 환경
 
 - **Odoo**: 19.0
 - **Python**: 3.x
@@ -191,7 +191,7 @@ Python ORM, PostgreSQL, Odoo 프레임워크를 활용해 실제 비즈니스 �
 
 ---
 
-## 작성자
+## 👤 작성자
 
 **CK** — Blue Stone Solutions 인턴십 트레이닝  
 Odoo ERP 커스텀 모듈 개발 · 기업 운영 프로세스 분석 · 모듈 간 연동 · Python / PostgreSQL  
@@ -199,6 +199,18 @@ AI 협업: GPT(기획) · Claude MCP(운영) · Cursor(개발·배포)
 
 ---
 
-## 라이선스
+## 📄 라이선스
 
 대부분의 모듈은 **LGPL-3** 라이선스를 따릅니다.
+
+---
+
+<div align="center">
+  <a href="https://github.com/DamingoKim">
+    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
+  </a>
+  &nbsp;
+  <a href="https://www.blue-stone.kr">
+    <img src="https://www.blue-stone.kr/logo/logo.png" alt="Blue Stone Solutions" height="28"/>
+  </a>
+</div>
