@@ -203,14 +203,13 @@ AI 협업: GPT(기획) · Claude MCP(운영) · Cursor(개발·배포)
 
 대부분의 모듈은 **LGPL-3** 라이선스를 따릅니다.
 
----
+
 
 <div align="center">
-  <a href="https://github.com/DamingoKim">
+  <a href="https://github.com/DamingoKim" style="text-decoration: none;">
     <img src="https://images.seeklogo.com/logo-png/30/2/github-logo-png_seeklogo-304612.png" alt="GitHub" height="28"/>
   </a>
-  &nbsp;
-  <a href="https://www.blue-stone.kr">
+  <a href="https://www.blue-stone.kr" style="text-decoration: none; margin-left: 12px;">
     <img src="https://www.blue-stone.kr/logo/logo.png" alt="Blue Stone Solutions" height="28"/>
   </a>
 </div>
