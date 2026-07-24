@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+  <!-- LIST VIEW -->
+  <record id="estate_property_view_list" model="ir.ui.view">
+    <field name="name">estate.property.list</field>
+    <field name="model">estate.property</field>
+    <field name="arch" type="xml">
+      <list string="Properties"
+        decoration-success="state == 'sold'"
+        decoration-danger="state == 'canceled'">
+        <field name="name"/>
+        <field name="property_type_id"/>
+        <field name="tag_ids" widget="many2many_tags"/>
+        <field name="postcode"/>
+        <field name="bedrooms"/>
+        <field name="living_area"/>
+        <field name="best_price" string="Price"/>
+        <field name="selling_price"/>
+        <field name="date_availability"/>
+        <field name="state" string="Status"/>
+      </list>
+    </field>
+  </record>
+
+  <!-- FORM VIEW -->
+  <record id="estate_property_view_form" model="ir.ui.view">
+    <field name="name">estate.property.form</field>
+    <field name="model">estate.property</field>
+    <field name="arch" type="xml">
+      <form string="Property">
+        <header>
+            <button name="action_sell" type="object" string="Sold"
+            class="btn-primary" invisible="state in ('sold','canceled')"/>
+
+            <button name="action_cancel_property" type="object" string="Cancel"
+            invisible="state in ('sold','canceled')"/>
+
+            <button name="action_set_to_new"
+            type="object"
+            string="Set to New"
+            class="btn-secondary"
+            invisible="state != 'canceled'"/>
+
+            <field name="state" widget="statusbar"
+                statusbar_visible="new,offer_received,sold,canceled"/>
+        </header>
+
+        <sheet>
+          <!-- top summary area (like the doc screenshot conceptually) -->
+          <group>
+            <group>
+              <field name="property_type_id"/>
+              <field name="tag_ids" widget="many2many_tags"/>
+              <field name="name"/>
+              <field name="postcode"/>
+              <field name="date_availability"/>
+            </group>
+            <group>
+              <field name="expected_price"/>
+              <field name="best_price" readonly="1"/>
+              <field name="selling_price" readonly="1"/>
+            </group>
+          </group>
+
+          <notebook>
+            <page string="Description">
+              <group>
+                <field name="description"/>
+                <field name="bedrooms"/>
+                <field name="living_area"/>
+                <field name="facades"/>
+                <field name="total_area"/>
+                <field name="price_per_sqm"/>
+                <field name="garage"/>
+                <field name="garden"/>
+                <field name="garden_area"/>
+                <field name="garden_orientation"/>
+              </group>
+            </page>
+
+            <!-- Offers tab: UI는 만들어두고, 나중에 relational field 붙이면 문서처럼 표가 생김 -->
+            <page string="Offers">
+                <field name="offer_ids">
+                    <list editable="bottom">
+                        <field name="price"/>
+                        <field name="partner_id"/>
+                        <field name="validity"/>
+                        <field name="date_deadline"/>
+
+                        <field name="state" readonly="1"/>
+
+                        <button name="action_accept"
+                                type="object"
+                                string="Accept"
+                                class="btn-primary"
+                                invisible="state != False"/>
+
+                        <button name="action_refuse"
+                                type="object"
+                                string="Refuse"
+                                invisible="state != False"/>
+                    </list>
+                </field>
+            </page>
+
+            <!-- Others tab: 구매자 및 판매자 표기 -->
+            <page string="Other Info">
+              <group>
+                <field name="seller_id"/>
+                <field name="buyer_id"/>
+              </group>
+            </page>
+            
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- SEARCH VIEW (MINIMAL: invalid 에러 방지용) -->
+  <record id="estate_property_search" model="ir.ui.view">
+    <field name="name">estate.property.search</field>
+    <field name="model">estate.property</field>
+    <field name="arch" type="xml">
+      <search string="Search Properties">
+        <field name="name"/>
+        <field name="postcode"/>
+        <field name="expected_price"/>
+      </search>
+    </field>
+  </record>
+
+  <!-- ACTION -->
+  <record id="estate_property_action" model="ir.actions.act_window">
+      <field name="name">Properties</field>
+      <field name="res_model">estate.property</field>
+      <field name="view_mode">list,form</field>
+      <field name="search_view_id" ref="estate_property_search"/>
+      <field name="view_id" ref="estate_property_view_list"/>
+  </record>
+
+  <!-- ====== REPORT ACTION (Print 메뉴에 바인딩) ====== -->
+  <record id="action_report_estate_property" model="ir.actions.report">
+    <field name="name">Property Report</field>
+    <field name="model">estate.property</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">real_estate.report_estate_property_document</field>
+    <field name="report_file">real_estate.report_estate_property_document</field>
+
+    <!-- 이 2개가 있어야 Print/Reports에 나타남 -->
+    <field name="binding_model_id" ref="model_estate_property"/>
+    <field name="binding_type">report</field>
+
+    <field name="print_report_name">'Property - %s' % (object.name)</field>
+  </record>
+
+  <!-- ====== QWEB TEMPLATE ====== -->
+  <template id="report_estate_property_document">
+    <t t-call="web.external_layout">
+      <t t-foreach="docs" t-as="o">
+        <div class="page">
+          <h2><span t-esc="o.name"/></h2>
+
+          <!-- Offers 테이블: offer_ids가 있으면 출력 -->
+          <t t-if="o.offer_ids">
+            <h3 style="margin-top: 16px;">Offers Received</h3>
+            <table class="table table-sm table-bordered" style="width:100%;">
+              <thead>
+                <tr>
+                  <th>Buyer</th>
+                  <th class="text-end">Offer Price</th>
+                  <th class="text-end">Validity</th>
+                  <th>Deadline</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <t t-foreach="o.offer_ids.sorted(key=lambda r: r.price, reverse=True)" t-as="offer">
+                  <tr>
+                    <td><span t-esc="offer.partner_id.name or ''"/></td>
+                    <td class="text-end"><span t-esc="offer.price"/></td>
+                    <td class="text-end"><span t-esc="offer.validity"/></td>
+                    <td><span t-esc="offer.date_deadline or ''"/></td>
+                    <td><span t-esc="offer.state or ''"/></td>
+                  </tr>
+                </t>
+              </tbody>
+            </table>
+          </t>
+
+          <!-- offer가 없으면/있어도 하단 Agent Info -->
+          <div style="margin-top: 24px; padding: 12px; border: 1px solid #ddd; border-radius: 6px;">
+            <h4 style="margin: 0 0 8px 0;">Agent Information</h4>
+            <table style="width:100%;">
+              <tr>
+                <td style="width:30%;"><strong>Salesperson</strong></td>
+                <td><span t-esc="o.seller_id.name or ''"/></td>
+              </tr>
+              <tr>
+                <td><strong>Buyer</strong></td>
+                <td><span t-esc="o.buyer_id.name or ''"/></td>
+              </tr>
+            </table>
+          </div>
+
+        </div>
+      </t>
+    </t>
+  </template>
+
+</odoo>

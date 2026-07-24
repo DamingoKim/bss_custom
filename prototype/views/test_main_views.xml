@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="prototype_main_form_view">
+           <field name="name">Prototype Main Form View</field>
+            <field name="model">prototype.test.main</field>
+            <field name="arch" type="xml">
+                <form string="Main Form">
+                    <header>
+                        <field name="status"
+                            widget="statusbar"
+                            statusbar_visible="draft,confirmed,cancel"
+                        />
+                        <button name="action_submit"
+                            class="btn-primary"
+                            type="object"
+                            string='Submit'
+                            invisible="status == 'confirmed' or status == 'cancel'"
+                        />
+                        <button name="action_draft"
+                            string="Set as draft"
+                            class="btn-secondary"
+                            type="object"
+                            invisible="status == 'draft'"
+                        />
+                        <button name="action_cancel"
+                            class="btn-secondary"
+                            type="object"
+                            string="Cancel"
+                            invisible="status == 'cancel'"
+                        />
+                    </header>
+                    <sheet>
+                        <group>
+                            <group string="General Information">
+                                <field name="name"/>
+                                <field name="age"/>
+                                <field name="premium_user"/>
+                                <field name="user_type"/>
+                                <field name="avg_networth"/>
+                            </group>
+                            <group string="Basic Information">
+                                <field name="basic_info"/>
+                                <field name="net_worth"/>
+                                <field name="registry_date"/>
+                                <field name="user_preference"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Family Branch">
+                                <field name="family_branch" widget="one2many">
+                                    <list readonly="1">
+                                       <field name="name"/>
+                                       <field name="age"/>
+                                       <field name="net_worth"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="prototype_main_list_view" model="ir.ui.view">
+          <field name="name">Prototype Main List View</field>
+            <field name="model">prototype.test.main</field>
+            <field name="arch" type="xml">
+                <list string="Main List View">
+                    <field name="name"/>
+                    <field name="user_type"/>
+                    <field name="registry_date"/>
+                    <field name="basic_info"/>
+                    <field name="net_worth"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="prototype_main_actions" model="ir.actions.act_window">
+          <field name="name">Registered Users</field>
+            <field name="res_model">prototype.test.main</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="prototype_premium_actions" model="ir.actions.act_window">
+          <field name="name">Premium Users</field>
+            <field name="res_model">prototype.test.main</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain">[('premium_user','=',True)]</field>
+        </record>
+
+        <menuitem id="prototype_main_menu_root"
+        name="Prototype"
+        sequence="1"
+        web_icon="prototype,static/icon.png"/>
+        
+        <menuitem id="prototype_main_menu"
+        name="Registry"
+        action="prototype_main_actions"
+        parent="prototype_main_menu_root"
+        sequence="2"/>
+
+        <menuitem id="prototype_user_branch_menu"
+        name="Settings"
+        parent="prototype_main_menu_root"
+        sequence="10"/>
+
+        <menuitem id="prototype_branch_menu"
+        name="Branch"
+        action="prototype_branch_action"
+        parent="prototype_user_branch_menu"
+        sequence="1"/>
+
+        <menuitem id="prototype_premium_menu"
+        name="Premium"
+        action="prototype_premium_actions"
+        parent="prototype_user_branch_menu"
+        sequence="2"/>
+
+    </data>
+</odoo>

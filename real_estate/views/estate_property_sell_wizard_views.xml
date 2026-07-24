@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+  <record id="view_estate_property_sell_wizard_form" model="ir.ui.view">
+    <field name="name">estate.property.sell.wizard.form</field>
+    <field name="model">estate.property.sell.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Complete Sale Info">
+        <group>
+          <field name="property_id"/>
+          <field name="need_buyer" invisible="1"/>
+          <field name="need_price" invisible="1"/>
+
+          <field name="buyer_id" invisible="need_buyer == False"/>
+          <field name="selling_price" invisible="need_price == False"/>
+        </group>
+
+        <footer>
+          <button name="action_confirm_sale" type="object" string="Confirm" class="btn-primary"/>
+          <button string="Cancel" class="btn-secondary" special="cancel"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+
+</odoo>

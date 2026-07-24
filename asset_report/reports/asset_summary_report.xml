@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_report_asset_summary" model="ir.actions.report">
+        <field name="name">Asset Summary Report</field>
+        <field name="model">account.asset</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">asset_report.report_asset_summary_template</field>
+        <field name="report_file">asset_report.report_asset_summary_template</field>
+        <field name="binding_model_id" ref="account_asset.model_account_asset"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

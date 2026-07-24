@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="crm_case_kanban_view_leads_inherit_opp_kanban" model="ir.ui.view">
+        <field name="name">crm.lead.kanban.inherit.opp.kanban</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_kanban_view_leads"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//kanban" position="inside">
+                <field name="health_status"/>
+                <field name="kpi_score"/>
+            </xpath>
+
+            <xpath expr="//div[contains(@class, 'o_kanban_card_crm_lead_revenue')]" position="after">
+                <div class="d-flex flex-wrap gap-1 mt-2">
+                    <span class="badge rounded-pill text-bg-primary">
+                        Probability:
+                        <field name="probability"/>
+                        %
+                    </span>
+
+                    <span class="badge rounded-pill text-bg-secondary">
+                        KPI:
+                        <field name="kpi_score"/>
+                    </span>
+
+                    <span class="badge rounded-pill text-bg-success" invisible="health_status != 'healthy'">
+                        Healthy
+                    </span>
+
+                    <span class="badge rounded-pill text-bg-warning" invisible="health_status != 'warning'">
+                        Warning
+                    </span>
+
+                    <span class="badge rounded-pill text-bg-danger" invisible="health_status != 'risky'">
+                        Risky
+                    </span>
+                </div>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

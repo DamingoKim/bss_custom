@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo noupdate="1">
+
+    <record id="expense_category_internal" model="account.expense.category">
+        <field name="name">Internal</field>
+    </record>
+
+    <record id="expense_category_external" model="account.expense.category">
+        <field name="name">External</field>
+    </record>
+
+    <record id="expense_category_export" model="account.expense.category">
+        <field name="name">Export</field>
+    </record>
+
+    <record id="expense_category_domestic" model="account.expense.category">
+        <field name="name">Domestic</field>
+    </record>
+
+    <record id="expense_category_commercial" model="account.expense.category">
+        <field name="name">Commercial</field>
+    </record>
+
+    <record id="expense_category_non_commercial" model="account.expense.category">
+        <field name="name">Non-Commercial</field>
+    </record>
+
+</odoo>

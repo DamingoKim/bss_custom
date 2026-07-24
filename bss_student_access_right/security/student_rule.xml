@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Student User: only own profile -->
+        <record id="rule_student_user_own_profile" model="ir.rule">
+            <field name="name">Student User Own Profile</field>
+            <field name="model_id" ref="bss_student.model_bss_student"/>
+            <field name="domain_force">[('partner_id', '=', user.partner_id.id)]</field>
+            <field name="groups" eval="[(4, ref('bss_student.group_student_user'))]"/>
+        </record>
+
+        <!-- Student User: only own attendance -->
+        <record id="rule_student_user_own_attendance" model="ir.rule">
+            <field name="name">Student User Own Attendance</field>
+            <field name="model_id" ref="bss_student.model_bss_attendance"/>
+            <field name="domain_force">[('student_id.partner_id', '=', user.partner_id.id)]</field>
+            <field name="groups" eval="[(4, ref('bss_student.group_student_user'))]"/>
+        </record>
+
+        <!-- Student Admin: all students -->
+        <record id="rule_student_admin_all_students" model="ir.rule">
+            <field name="name">Student Admin All Students</field>
+            <field name="model_id" ref="bss_student.model_bss_student"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('bss_student.group_student_admin'))]"/>
+        </record>
+
+        <!-- Student Admin: all attendance -->
+        <record id="rule_student_admin_all_attendance" model="ir.rule">
+            <field name="name">Student Admin All Attendance</field>
+            <field name="model_id" ref="bss_student.model_bss_attendance"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('bss_student.group_student_admin'))]"/>
+        </record>
+
+    </data>
+</odoo>

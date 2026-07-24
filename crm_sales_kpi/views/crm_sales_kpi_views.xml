@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="crm_sales_kpi_view_list" model="ir.ui.view">
+        <field name="name">crm.sales.kpi.list</field>
+        <field name="model">crm.sales.kpi</field>
+        <field name="arch" type="xml">
+            <list string="CRM Sales KPI" create="false" edit="false">
+
+                <header>
+                    <button
+                    name="action_open_generate_wizard"
+                    type="object"
+                    string="Generate KPIs"
+                    class="btn-primary"
+                    display="always"
+                    groups="prototype.group_proto_manager"/>
+
+                    <button
+                    name="%(crm_sales_kpi_dashboard_wizard_action)d"
+                    type="action"
+                    string="Open Dashboard"
+                    class="btn-secondary"
+                    display="always"
+                    groups="prototype.group_proto_manager"/>
+                </header>
+
+                <field name="ranking"/>
+                <field name="salesperson_id"/>
+                <field name="period_start"/>
+                <field name="period_end"/>
+                <field name="leads_handled"/>
+                <field name="opportunities_won"/>
+                <field name="revenue_achieved"/>
+                <field name="activities_completed"/>
+                <field name="average_response_time"/>
+                <field name="kpi_score"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="crm_sales_kpi_view_form" model="ir.ui.view">
+        <field name="name">crm.sales.kpi.form</field>
+        <field name="model">crm.sales.kpi</field>
+        <field name="arch" type="xml">
+            <form string="CRM Sales KPI" create="false" edit="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="salesperson_id"/>
+                            <field name="ranking"/>
+                            <field name="kpi_score"/>
+                        </group>
+                        <group>
+                            <field name="period_start"/>
+                            <field name="period_end"/>
+                            <field name="company_id"/>
+                        </group>
+                    </group>
+
+                    <group string="KPI Details">
+                        <field name="leads_handled"/>
+                        <field name="opportunities_won"/>
+                        <field name="revenue_achieved"/>
+                        <field name="activities_completed"/>
+                        <field name="average_response_time"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="crm_sales_kpi_view_graph" model="ir.ui.view">
+        <field name="name">crm.sales.kpi.graph</field>
+        <field name="model">crm.sales.kpi</field>
+        <field name="arch" type="xml">
+            <graph string="CRM Sales KPI" type="bar">
+                <field name="salesperson_id"/>
+                <field name="kpi_score" type="measure"/>
+                <field name="revenue_achieved" type="measure"/>
+                <field name="opportunities_won" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="crm_sales_kpi_view_pivot" model="ir.ui.view">
+        <field name="name">crm.sales.kpi.pivot</field>
+        <field name="model">crm.sales.kpi</field>
+        <field name="arch" type="xml">
+            <pivot string="CRM Sales KPI">
+                <field name="salesperson_id" type="row"/>
+                <field name="period_start" type="col"/>
+                <field name="kpi_score" type="measure"/>
+                <field name="leads_handled" type="measure"/>
+                <field name="opportunities_won" type="measure"/>
+                <field name="revenue_achieved" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="crm_sales_kpi_action" model="ir.actions.act_window">
+        <field name="name">CRM Sales KPI</field>
+        <field name="res_model">crm.sales.kpi</field>
+        <field name="view_mode">list,graph,pivot,form</field>
+        <field name="help" type="html">
+            <p>
+                Generate and review monthly CRM salesperson KPI performance.
+            </p>
+        </field>
+    </record>
+
+    <record id="crm_sales_kpi_generate_action" model="ir.actions.server">
+        <field name="name">Generate selected period CRM KPIs</field>
+        <field name="model_id" ref="model_crm_sales_kpi"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_generate_current_month_kpis()</field>
+    </record>
+
+    <record id="crm_sales_kpi_dashboard_action" model="ir.actions.client">
+        <field name="name">Sales KPI Dashboard</field>
+        <field name="tag">crm_sales_kpi.dashboard</field>
+    </record>
+
+
+    <menuitem
+        id="crm_sales_kpi_menu"
+        name="Sales KPI"
+        parent="crm.crm_menu_report"
+        action="crm_sales_kpi_action"
+        sequence="90"/>
+
+    <menuitem
+    id="crm_sales_kpi_dashboard_menu"
+    name="KPI Dashboard"
+    parent="crm.crm_menu_report"
+    action="crm_sales_kpi_dashboard_action"
+    sequence="89"/>
+
+</odoo>

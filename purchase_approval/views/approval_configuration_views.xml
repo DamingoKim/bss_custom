@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_approval_configuration_list" model="ir.ui.view">
+            <field name="name">approval.configuration.list</field>
+            <field name="model">approval.configuration</field>
+            <field name="arch" type="xml">
+                <list string="Approval Configurations">
+                    <field name="amount_from"/>
+                    <field name="amount_to"/>
+                    <field name="approval_role"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_approval_configuration_form" model="ir.ui.view">
+            <field name="name">approval.configuration.form</field>
+            <field name="model">approval.configuration</field>
+            <field name="arch" type="xml">
+                <form string="Approval Configuration">
+                    <sheet>
+                        <group>
+                            <field name="amount_from"/>
+                            <field name="amount_to"/>
+                            <field name="approval_role"/>
+                            <field name="active"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_approval_configuration" model="ir.actions.act_window">
+            <field name="name">Approval Configurations</field>
+            <field name="res_model">approval.configuration</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem
+            id="menu_purchase_approval_root"
+            name="Purchase Approval"
+            parent="purchase.menu_purchase_root"
+            sequence="90"
+            groups="purchase_approval.group_purchase_approval_manager,purchase_approval.group_purchase_approval_director"
+        />
+
+        <menuitem
+            id="menu_approval_configuration"
+            name="Approval Configurations"
+            parent="menu_purchase_approval_root"
+            action="action_approval_configuration"
+            sequence="10"
+            groups="purchase_approval.group_purchase_approval_manager,purchase_approval.group_purchase_approval_director"
+        />
+
+    </data>
+</odoo>

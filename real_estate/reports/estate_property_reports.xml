@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+  <record id="action_report_estate_property" model="ir.actions.report">
+    <field name="name">Property Report</field>
+    <field name="model">estate.property</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">real_estate.report_estate_property_document</field>
+    <field name="report_file">real_estate.report_estate_property_document</field>
+    <field name="binding_model_id" ref="model_estate_property"/>
+    <field name="binding_type">report</field>
+    <field name="binding_view_types">list,form</field>
+  </record>
+
+  <!-- QWEB TEMPLATE -->
+  <template id="report_estate_property_document">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="o">
+        <t t-call="web.external_layout">
+          <main class="page">
+
+            <!-- SOLD STAMP -->
+            <div t-if="o.state == 'sold'" style="position: absolute; top: 20px; right: 20px; background: rgba(255,0,0,0.8); color: white; padding: 10px 20px; font-size: 24px; font-weight: bold; transform: rotate(15deg); z-index: 1000;">
+              SOLD
+            </div>
+
+            <h2><span t-esc="o.name"/></h2>
+
+            <h3 style="margin-top: 16px;">Property Details</h3>
+            <table class="table table-sm">
+              <tr><td><strong>Type</strong></td><td><span t-esc="o.property_type_id.name or ''"/></td></tr>
+              <tr><td><strong>Expected Price</strong></td><td><span t-esc="o.expected_price"/></td></tr>
+              <tr><td><strong>Best Offer</strong></td><td><span t-esc="o.best_price"/></td></tr>
+              <tr><td><strong>Selling Price</strong></td><td><span t-esc="o.selling_price"/></td></tr>
+              <tr><td><strong>Status</strong></td><td><span t-esc="o.state"/></td></tr>
+            </table>
+
+            <t t-if="o.offer_ids">
+              <h3 style="margin-top: 16px;">Offers Received</h3>
+              <table class="table table-sm table-bordered" style="width:100%;">
+                <thead>
+                  <tr>
+                    <th>Buyer</th>
+                    <th class="text-end">Offer Price</th>
+                    <th class="text-end">Validity</th>
+                    <th>Deadline</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <t t-foreach="o.offer_ids.sorted(key=lambda r: r.price, reverse=True)" t-as="offer">
+                    <tr>
+                      <td><span t-esc="offer.partner_id.name or ''"/></td>
+                      <td class="text-end"><span t-esc="offer.price"/></td>
+                      <td class="text-end"><span t-esc="offer.validity"/></td>
+                      <td><span t-esc="offer.date_deadline or ''"/></td>
+                      <td><span t-esc="offer.state or ''"/></td>
+                    </tr>
+                  </t>
+                </tbody>
+              </table>
+            </t>
+
+            <div style="margin-top: 24px; padding: 12px; border: 1px solid #ddd; border-radius: 6px;">
+              <h4 style="margin: 0 0 8px 0;">Agent Information</h4>
+              <table style="width:100%;">
+                <tr>
+                  <td style="width:30%;"><strong>Salesperson</strong></td>
+                  <td><span t-esc="o.seller_id.name or ''"/></td>
+                </tr>
+                <tr>
+                  <td><strong>Buyer</strong></td>
+                  <td><span t-esc="o.buyer_id.name or ''"/></td>
+                </tr>
+              </table>
+            </div>
+
+          </main>
+        </t>
+      </t>
+    </t>
+  </template>
+</odoo>

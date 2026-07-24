@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="crm_sales_kpi_dashboard_wizard_view_form" model="ir.ui.view">
+        <field name="name">crm.sales.kpi.dashboard.wizard.form</field>
+        <field name="model">crm.sales.kpi.dashboard.wizard</field>
+        <field name="arch" type="xml">
+            <form string="CRM Sales KPI Dashboard">
+                <sheet>
+                    <group string="Overall KPI Summary">
+                        <group>
+                            <field name="total_kpi_records"/>
+                            <field name="total_leads_handled"/>
+                            <field name="total_opportunities_won"/>
+                            <field name="total_revenue_achieved"/>
+                        </group>
+                        <group>
+                            <field name="total_activities_completed"/>
+                            <field name="average_response_time"/>
+                            <field name="average_kpi_score"/>
+                        </group>
+                    </group>
+
+                    <group string="Top Performance">
+                        <field name="top_salesperson_id"/>
+                        <field name="top_kpi_score"/>
+                    </group>
+                </sheet>
+
+                <footer>
+                    <button
+                        string="Close"
+                        class="btn-secondary"
+                        special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="crm_sales_kpi_dashboard_wizard_action" model="ir.actions.act_window">
+        <field name="name">CRM Sales KPI Dashboard</field>
+        <field name="res_model">crm.sales.kpi.dashboard.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

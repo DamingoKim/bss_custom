@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <record id="view_users_form_inherit_agent_license" model="ir.ui.view">
+    <field name="name">res.users.form.inherit.agent.license</field>
+    <field name="model">res.users</field>
+    <field name="inherit_id" ref="base.view_users_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="Real Estate">
+          <field name="agent_license_code"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+</odoo>

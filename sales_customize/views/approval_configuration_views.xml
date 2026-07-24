@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_sales_approval_configuration_list" model="ir.ui.view">
+            <field name="name">sales.approval.configuration.list</field>
+            <field name="model">sales.approval.configuration</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="sequence"/>
+                    <field name="approver_id"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_sales_approval_configuration_form" model="ir.ui.view">
+            <field name="name">sales.approval.configuration.form</field>
+            <field name="model">sales.approval.configuration</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="approver_id"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_sales_approval_configuration" model="ir.actions.act_window">
+            <field name="name">Approval Configurations</field>
+            <field name="res_model">sales.approval.configuration</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem id="menu_sales_approval_configuration"
+                  name="Approval Configurations"
+                  parent="menu_sales_customize_root"
+                  action="action_sales_approval_configuration"/>
+    </data>
+</odoo>

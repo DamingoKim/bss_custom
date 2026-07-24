@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_prototype_main_user,access.prototype.main.user,model_prototype_test_main,base.group_user,1,0,0,0
+access_prototype_branch_user,access.prototype.branch.user,model_prototype_test_branch,base.group_user,1,0,0,0
+access_prototype_main_manager,access.prototype.main.manager,model_prototype_test_main,prototype.group_proto_manager,1,1,1,1
+access_prototype_branch_manager,access.prototype.branch.manager,model_prototype_test_branch,prototype.group_proto_manager,1,1,1,1

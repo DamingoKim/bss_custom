@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="crm_sales_kpi.Dashboard">
+        <div class="crm_sales_kpi_dashboard p-4">
+
+            <div class="dashboard_header mb-4">
+                <h2>Sales KPI Dashboard</h2>
+                <p class="text-muted">
+                    This dashboard shows the sales KPIs for the selected period:
+                </p>
+            </div>
+
+            <div class="dashboard_summary row mb-4">
+                <div class="col-3">
+                    <div class="kpi_card">
+                        <div class="kpi_label">Total Revenue</div>
+                        <div class="kpi_value">
+                            <t t-esc="state.totalRevenue.toLocaleString()"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-3">
+                    <div class="kpi_card">
+                        <div class="kpi_label">Leads Handled</div>
+                        <div class="kpi_value">
+                            <t t-esc="state.totalLeads"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-3">
+                    <div class="kpi_card">
+                        <div class="kpi_label">Opportunities Won</div>
+                        <div class="kpi_value">
+                            <t t-esc="state.totalWon"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-3">
+                    <div class="kpi_card">
+                        <div class="kpi_label">Avg. Response Time</div>
+                        <div class="kpi_value">
+                            <t t-esc="state.avgResponseTime.toFixed(1)"/> h
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <t t-if="!state.kpis.length">
+                <div class="alert alert-warning">
+                    No KPI records found. Please generate KPI records first from the Sales KPI menu.
+                </div>
+            </t>
+
+            <t t-if="state.kpis.length">
+                <div class="row">
+
+                    <div class="col-6 mb-4">
+                        <div class="dashboard_panel">
+                            <h4>Current Ranking</h4>
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Rank</th>
+                                        <th>Salesperson</th>
+                                        <th>KPI Score</th>
+                                        <th>Won</th>
+                                        <th>Revenue</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="state.kpis" t-as="kpi" t-key="kpi.id">
+                                        <td>
+                                            <strong>#<t t-esc="kpi.ranking"/></strong>
+                                        </td>
+                                        <td>
+                                            <t t-esc="getSalespersonName(kpi)"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="kpi.kpi_score.toFixed(1)"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="kpi.opportunities_won"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="kpi.revenue_achieved.toLocaleString()"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="col-6 mb-4">
+                        <div class="dashboard_panel">
+                            <h4>Revenue Proportion</h4>
+
+                            <div class="revenue_pie_wrapper">
+                                <div class="revenue_pie" t-att-style="getPieStyle()"/>
+                            </div>
+
+                            <div class="pie_legend mt-3">
+                                <t t-foreach="state.kpis" t-as="kpi" t-key="kpi.salesperson_id[0]">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <span
+                                            class="pie_legend_color me-2"
+                                            t-att-style="'background-color: ' + kpi.pieColor + ';'"/>
+
+                                        <span class="me-2">
+                                            <t t-esc="getSalespersonName(kpi)"/>
+                                        </span>
+
+                                        <span class="text-muted">
+                                            -
+                                            <t t-esc="getRevenueShare(kpi)"/>%
+                                        </span>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 mb-4">
+                        <div class="dashboard_panel">
+                            <h4>Response Time by Salesperson</h4>
+                            <p class="text-muted">
+                                Unit: hours. Lower response time is better.
+                            </p>
+
+                            <div t-foreach="state.kpis" t-as="kpi" t-key="kpi.id" class="response_bar_row">
+                                <div class="response_bar_label">
+                                    <t t-esc="getSalespersonName(kpi)"/>
+                                </div>
+
+                                <div class="response_bar_track">
+                                    <div
+                                        class="response_bar_fill"
+                                        t-att-style="'width: ' + getResponseBarWidth(kpi) + '%;'"/>
+                                </div>
+
+                                <div class="response_bar_value">
+                                    <t t-esc="(kpi.average_response_time || 0).toFixed(1)"/> h
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="dashboard_panel">
+                            <h4>Individual KPI Score</h4>
+
+                            <div class="score_grid">
+                                <div t-foreach="state.kpis" t-as="kpi" t-key="kpi.id" class="score_card">
+                                    <div class="score_rank">
+                                        #<t t-esc="kpi.ranking"/>
+                                    </div>
+                                    <div class="score_name">
+                                        <t t-esc="getSalespersonName(kpi)"/>
+                                    </div>
+                                    <div class="score_value">
+                                        <t t-esc="kpi.kpi_score.toFixed(1)"/>
+                                    </div>
+                                    <div class="score_meta">
+                                        Leads:
+                                        <t t-esc="kpi.leads_handled"/>
+                                        |
+                                        Activities:
+                                        <t t-esc="kpi.activities_completed"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </t>
+
+        </div>
+    </t>
+
+</templates>

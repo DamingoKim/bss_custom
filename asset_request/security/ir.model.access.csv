@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_employee_asset_type_manager,employee.asset.type.manager,model_employee_asset_type,asset_request.group_asset_request_manager,1,1,1,1
+access_asset_assignment_wizard_manager,asset.assignment.wizard.manager,model_asset_assignment_wizard,asset_request.group_asset_request_manager,1,1,1,1
+access_asset_request_employee,asset.request.employee,model_employee_asset_request,asset_request.group_asset_request_employee,1,1,1,0
+access_asset_request_manager,asset.request.manager,model_employee_asset_request,asset_request.group_asset_request_manager,1,1,1,1

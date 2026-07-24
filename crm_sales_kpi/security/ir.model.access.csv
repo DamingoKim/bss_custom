@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_crm_sales_kpi_user,access.crm.sales.kpi.user,model_crm_sales_kpi,base.group_user,1,0,0,0
+access_crm_sales_kpi_manager,access.crm.sales.kpi.manager,model_crm_sales_kpi,prototype.group_proto_manager,1,1,1,1
+access_crm_sales_kpi_wizard,access.crm.sales.kpi.wizard,model_crm_sales_kpi_generate_wizard,prototype.group_proto_manager,1,1,1,1
+access_crm_sales_kpi_dashboard_wizard_manager,access.crm.sales.kpi.dashboard.wizard.manager,model_crm_sales_kpi_dashboard_wizard,prototype.group_proto_manager,1,1,1,1

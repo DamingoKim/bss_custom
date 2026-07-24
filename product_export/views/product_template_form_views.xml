@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_product_template_form_inherit_export" model="ir.ui.view">
+            <field name="name">product.template.form.inherit.export</field>
+            <field name="model">product.template</field>
+
+            <!-- 반드시 이걸로 -->
+            <field name="inherit_id" ref="product.product_template_form_view"/>
+
+            <field name="arch" type="xml">
+
+                <!-- header 자체를 생성 -->
+                <xpath expr="//form/sheet" position="before">
+                    <header>
+                        <button name="action_export_product_template"
+                                type="object"
+                                string="Export Template"
+                                class="btn-primary"/>
+
+                        <button name="action_open_product_import_wizard"
+                                type="object"
+                                string="Import Products"
+                                class="btn-secondary"/>
+                    </header>
+                </xpath>
+
+            </field>
+        </record>
+    </data>
+</odoo>

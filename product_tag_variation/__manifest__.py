@@ -1,0 +1,25 @@
+{
+    "name": "Product Tag Variation",
+    "version": "1.0",
+    "category": "Product",
+    "summary": "Control product tag behavior separately for templates and variants.",
+    "depends": [
+        "base",
+        "product",
+        "sale",
+        "purchase",
+        "stock",
+        "point_of_sale",
+        "pos_loyalty",
+    ],
+    "data": [
+        "security/ir.model.access.csv",
+        "views/product_apply_tag_wizard_views.xml",
+        "views/product_apply_tag_actions.xml",
+        "views/product_product_views.xml",
+        "views/product_template_views.xml",
+    ],
+    "installable": True,
+    "application": False,
+    "license": "LGPL-3",
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="product_template_form_view_inherit_low_stock_alert" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.low.stock.alert</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='standard_price']" position="after">
+                <field name="minimum_stock_qty"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

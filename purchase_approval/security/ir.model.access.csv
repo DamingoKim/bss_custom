@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_approval_configuration_purchase_user_read,approval.configuration.purchase.user.read,model_approval_configuration,purchase.group_purchase_user,1,0,0,0
+access_approval_configuration_manager,approval.configuration.manager,model_approval_configuration,purchase_approval.group_purchase_approval_manager,1,1,1,1
+access_approval_configuration_director,approval.configuration.director,model_approval_configuration,purchase_approval.group_purchase_approval_director,1,0,0,0

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="purchase_order_form_inherit_approval" model="ir.ui.view">
+            <field name="name">purchase.order.form.inherit.approval</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+
+                <!-- read-only fields -->
+
+                <xpath expr="//page[@name='purchase_delivery_invoice']//field[@name='user_id']" position="attributes">
+                    <attribute name="readonly">approval_state == 'to_approve' or state in ['cancel', 'purchase']</attribute>
+                </xpath>
+
+                <xpath expr="//page[@name='purchase_delivery_invoice']//field[@name='company_id']" position="attributes">
+                    <attribute name="readonly">approval_state == 'to_approve' or state in ['cancel', 'purchase']</attribute>
+                </xpath>
+
+                <xpath expr="//page[@name='purchase_delivery_invoice']//field[@name='origin']" position="attributes">
+                    <attribute name="readonly">approval_state == 'to_approve'</attribute>
+                </xpath>
+
+                <xpath expr="//page[@name='purchase_delivery_invoice']//field[@name='invoice_status']" position="attributes">
+                    <attribute name="readonly">approval_state == 'to_approve'</attribute>
+                </xpath>
+
+                <xpath expr="//page[@name='purchase_delivery_invoice']//field[@name='payment_term_id']" position="attributes">
+                    <attribute name="readonly">approval_state == 'to_approve' or invoice_status == 'invoiced' or locked</attribute>
+                </xpath>
+
+                <xpath expr="//page[@name='purchase_delivery_invoice']//field[@name='fiscal_position_id']" position="attributes">
+                    <attribute name="readonly">approval_state == 'to_approve' or invoice_status == 'invoiced' or locked</attribute>
+                </xpath>
+
+                <xpath expr="//page[@name='purchase_delivery_invoice']//field[@name='fiscal_position_id']" position="attributes">
+                    <attribute name="readonly">approval_state == 'to_approve' or invoice_status == 'invoiced' or locked</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='order_line']" position="attributes">
+                    <attribute name="readonly">approval_state == 'to_approve'</attribute>
+                </xpath>
+
+                <xpath expr="//page[@name='purchase_delivery_invoice']//field[@name='user_id']" position="attributes">
+                    <attribute name="readonly">approval_state == 'to_approve' or state in ['cancel', 'purchase']</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='date_order']" position="attributes">
+                    <attribute name="readonly">
+                        approval_state == 'to_approve' or state in ['cancel', 'purchase']
+                    </attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='date_planned']" position="attributes">
+                    <attribute name="readonly">
+                        approval_state == 'to_approve' or state not in ('draft', 'sent', 'to approve', 'purchase')
+                    </attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='partner_id']" position="attributes">
+                    <attribute name="readonly">
+                        approval_state == 'to_approve' or state in ['cancel', 'purchase']
+                    </attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='partner_ref']" position="attributes">
+                    <attribute name="readonly">
+                        approval_state == 'to_approve' or state in ['cancel', 'purchase']
+                    </attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='receipt_reminder_email']" position="attributes">
+                    <attribute name="readonly">
+                        approval_state == 'to_approve' or state in ['cancel', 'purchase']
+                    </attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='incoterm_id']" position="attributes">
+                    <attribute name="readonly">
+                        approval_state == 'to_approve' or state in ['cancel', 'purchase']
+                    </attribute>
+                </xpath>
+
+
+                <xpath expr="//header" position="inside">
+                    <button
+                        name="action_submit_for_approval"
+                        string="Submit for Approval"
+                        type="object"
+                        class="btn-primary"
+                        invisible="approval_state != 'draft'"
+                        groups="purchase.group_purchase_user"
+                    />
+
+                    <button
+                        name="action_approve_order"
+                        string="Approve"
+                        type="object"
+                        class="btn-primary"
+                        invisible="approval_state != 'to_approve'"
+                        groups="purchase_approval.group_purchase_approval_manager,purchase_approval.group_purchase_approval_director"
+                    />
+
+                    <button
+                        name="action_reject_order"
+                        string="Reject"
+                        type="object"
+                        invisible="approval_state != 'to_approve'"
+                        groups="purchase_approval.group_purchase_approval_manager,purchase_approval.group_purchase_approval_director"
+                    />
+                </xpath>
+
+                <xpath expr="//sheet" position="inside">
+                    <group>
+                        <field name="approval_state" readonly="1"/>
+                        <field name="approval_role_required" readonly="1"/>
+                    </group>
+                </xpath>
+
+                <xpath expr="//notebook" position="inside">
+                    <page string="Customer Information">
+                        <group>
+                            <field name="vendor_address_display" readonly="1"/>
+                            <field name="vendor_phone_display" readonly="1"/>
+                        </group>
+                    </page>
+
+                    <page string="Approval Information">
+                        <group>
+                            <field name="requester_id" readonly="1"/>
+                            <field name="requested_datetime" readonly="1"/>
+                            <field name="approver_id" readonly="1"/>
+                            <field name="approved_datetime" readonly="1"/>
+                        </group>
+                    </page>
+                </xpath>
+
+            </field>
+        </record>
+
+    </data>
+</odoo>

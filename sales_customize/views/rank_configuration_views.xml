@@ -1,0 +1,68 @@
+<odoo>
+    <data>
+
+        <record id="view_sales_rank_configuration_list" model="ir.ui.view">
+            <field name="name">sales.rank.configuration.list</field>
+            <field name="model">sales.rank.configuration</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="sequence"/>
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="discount_percentage"/>
+                    <field name="is_default"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_sales_rank_configuration_form" model="ir.ui.view">
+            <field name="name">sales.rank.configuration.form</field>
+            <field name="model">sales.rank.configuration</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="sequence"/>
+                            <field name="discount_percentage"/>
+                            <field name="is_default"/>
+                            <field name="active"/>
+                        </group>
+
+                        <notebook>
+                            <page string="Ranges">
+                                <field name="line_ids">
+                                    <list editable="bottom">
+                                        <field name="from_qty"/>
+                                        <field name="to_qty"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_sales_rank_configuration" model="ir.actions.act_window">
+            <field name="name">Rank Configurations</field>
+            <field name="res_model">sales.rank.configuration</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem id="menu_sales_customize_root"
+          name="Customize Sales"
+          groups="sales_customize.group_sales_customize_manager"
+          web_icon="sales_customize,static/mark.png"
+          />
+
+        <menuitem id="menu_sales_rank_configuration"
+          name="Rank Configurations"
+          parent="menu_sales_customize_root"
+          action="action_sales_rank_configuration"
+          groups="sales_customize.group_sales_customize_user"
+          />
+    </data>
+</odoo>

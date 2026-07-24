@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+  <record id="view_estate_property_price_update_wizard_form" model="ir.ui.view">
+    <field name="name">estate.property.price.update.wizard.form</field>
+    <field name="model">estate.property.price.update.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Bulk Update Expected Price">
+        <group>
+          <field name="percent"/>
+        </group>
+        <footer>
+          <button name="action_apply" type="object" string="Apply" class="btn-primary"/>
+          <button string="Cancel" class="btn-secondary" special="cancel"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+
+  <!-- Wizard action (popup) -->
+  <record id="action_estate_property_price_update_wizard" model="ir.actions.act_window">
+    <field name="name">Bulk Update Expected Price</field>
+    <field name="res_model">estate.property.price.update.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+  </record>
+
+</odoo>

@@ -1,0 +1,45 @@
+<odoo>
+    <data>
+
+        <!-- Manager Action -->
+        <record id="action_manager_approval_rfq" model="ir.actions.act_window">
+            <field name="name">Manager Approval RFQs</field>
+            <field name="res_model">purchase.order</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain">
+                [('approval_state', '=', 'to_approve'),
+                 ('approval_role_required', '=', 'manager')]
+            </field>
+        </record>
+
+        <!-- Director Action -->
+        <record id="action_director_approval_rfq" model="ir.actions.act_window">
+            <field name="name">Director Approval RFQs</field>
+            <field name="res_model">purchase.order</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain">
+                [('approval_state', '=', 'to_approve'),
+                 ('approval_role_required', '=', 'director')]
+            </field>
+        </record>
+
+        <!-- Manager Menu -->
+        <menuitem
+            id="menu_manager_approval_rfq"
+            name="Manager Approvals"
+            parent="purchase.menu_purchase_root"
+            action="action_manager_approval_rfq"
+            groups="purchase_approval.group_purchase_approval_manager"
+        />
+
+        <!-- Director Menu -->
+        <menuitem
+            id="menu_director_approval_rfq"
+            name="Director Approvals"
+            parent="purchase.menu_purchase_root"
+            action="action_director_approval_rfq"
+            groups="purchase_approval.group_purchase_approval_director"
+        />
+
+    </data>
+</odoo>

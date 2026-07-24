@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="crm_sales_kpi_generate_wizard_view_form" model="ir.ui.view">
+        <field name="name">crm.sales.kpi.generate.wizard.form</field>
+        <field name="model">crm.sales.kpi.generate.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generate CRM Sales KPIs">
+                <group>
+                    <field name="period_start"/>
+                    <field name="period_end"/>
+                </group>
+
+                <footer>
+                    <button
+                        name="action_generate_kpis"
+                        type="object"
+                        string="Generate"
+                        class="btn-primary"/>
+
+                    <button
+                        string="Cancel"
+                        class="btn-secondary"
+                        special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

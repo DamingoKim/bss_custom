@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="prototype_branch_form_view">
+           <field name="name">Prototype Branch Form View</field>
+            <field name="model">prototype.test.branch</field>
+            <field name="arch" type="xml">
+                <form string="Family Members">
+                    <sheet>
+                       <group>
+                            <group string="Basic Information">
+                                <field name="name"/>
+                                <field name="test_main_id"
+                                widget="many2one_tags"/>
+                            </group>
+                            <group string="Numbers">
+                                <field name="age"/>
+                                <field name="net_worth"/>
+                                <field name="is_wealthy"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="prototype_branch_list_view" model="ir.ui.view">
+           <field name="model">prototype.test.branch</field>
+           <field name="name">Prototype Branch List View</field>
+           <field name="arch" type="xml">
+               <list string="Family Members">
+                   <field name="name"/>
+                   <field name="age"/>
+                   <field name="test_main_id"/>
+                   <field name="is_wealthy"/>
+                   <field name="net_worth"/>
+               </list>
+           </field>
+        </record>
+
+        <record id="prototype_branch_action" model="ir.actions.act_window">
+            <field name="name">Connected Users</field>
+            <field name="res_model">prototype.test.branch</field>
+            <field name="view_mode">list,form</field>
+        </record>
+    </data>
+</odoo>

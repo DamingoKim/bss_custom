@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_account_expense_category_user,access.account.expense.category.user,model_account_expense_category,account.group_account_user,1,1,1,1

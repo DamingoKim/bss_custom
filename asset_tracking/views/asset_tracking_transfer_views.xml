@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_asset_tracking_transfer_list" model="ir.ui.view">
+        <field name="name">asset.tracking.transfer.list</field>
+        <field name="model">asset.tracking.transfer</field>
+        <field name="arch" type="xml">
+            <list string="Asset Transfers">
+                <field name="name"/>
+                <field name="asset_id"/>
+                <field name="from_branch_id"/>
+                <field name="to_branch_id"/>
+                <field name="transfer_date"/>
+                <field name="requested_by_id"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_asset_tracking_transfer_form" model="ir.ui.view">
+        <field name="name">asset.tracking.transfer.form</field>
+        <field name="model">asset.tracking.transfer</field>
+        <field name="arch" type="xml">
+            <form string="Asset Transfer">
+
+                <header>
+                    <button name="action_submit"
+                            string="Submit"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+
+                    <button name="action_done"
+                            string="Mark as Done"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'submitted'"/>
+
+                    <button name="action_cancel"
+                            string="Cancel"
+                            type="object"
+                            invisible="state in ('done', 'cancelled')"/>
+
+                    <button name="action_reset_to_draft"
+                            string="Reset to Draft"
+                            type="object"
+                            invisible="state != 'cancelled'"/>
+
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="draft,submitted,done"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="asset_id"/>
+                            <field name="from_branch_id"/>
+                            <field name="to_branch_id"/>
+                        </group>
+
+                        <group>
+                            <field name="transfer_date"/>
+                            <field name="requested_by_id"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <field name="note"/>
+                    </group>
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+    <record id="action_asset_tracking_transfer" model="ir.actions.act_window">
+        <field name="name">Asset Transfers</field>
+        <field name="res_model">asset.tracking.transfer</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

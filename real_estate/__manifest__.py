@@ -1,0 +1,22 @@
+{
+    "name": "Real Estate",
+    "version": "19.0.1.0.0",
+    "category": "Tutorial",
+    "summary": "Simple Real Estate app (Odoo 19 compatible)",
+    "depends": ["base", "web", "mail"],
+    "images": ["data/home.jpg"],
+    "data": [
+        "security/ir.model.access.csv",
+        "views/estate_property_views.xml",
+        "views/estate_config_views.xml",
+        "views/res_users_views.xml",
+        "views/estate_property_sell_wizard_views.xml",
+        "views/estate_property_price_update_wizard.xml",
+        "view/estate_property_bulk_actions.xml",
+        "reports/estate_property_reports.xml",
+        "data/estate_cron.xml",
+        "views/estate_menus.xml",
+    ],
+    "application": True,
+    "license": "LGPL-3",
+}

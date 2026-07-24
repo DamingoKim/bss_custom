@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_asset_tracking_root"
+              name="Asset Tracking"
+              web_icon="asset_tracking,data/icon.png"
+              sequence="10"/>
+
+    <menuitem id="menu_asset_tracking_operations"
+              name="Operations"
+              parent="menu_asset_tracking_root"
+              sequence="10"/>
+
+    <menuitem id="menu_asset_tracking_configuration"
+              name="Configuration"
+              parent="menu_asset_tracking_root"
+              sequence="20"/>
+
+    <menuitem id="menu_asset_tracking_transfer"
+              name="Asset Transfers"
+              parent="menu_asset_tracking_operations"
+              action="action_asset_tracking_transfer"
+              sequence="10"/>
+
+    <menuitem id="menu_asset_tracking_asset"
+              name="Assets"
+              parent="menu_asset_tracking_operations"
+              action="action_asset_tracking_asset"
+              sequence="20"/>
+
+    <menuitem id="menu_asset_tracking_branch"
+              name="Branches"
+              parent="menu_asset_tracking_configuration"
+              action="action_asset_tracking_branch"
+              sequence="10"/>
+
+</odoo>
