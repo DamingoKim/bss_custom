@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 학생 리스트 뷰 -->
+    <record id="view_bss_student_tree" model="ir.ui.view">
+        <field name="name">bss.student.tree</field>
+        <field name="model">bss.student</field>
+        <field name="arch" type="xml">
+            <list>
+                <!-- 리스트에서 보여줄 컬럼들 -->
+                <field name="student_number"/>
+                <field name="name"/>
+                <field name="roll_number"/>
+                <field name="class_id"/>
+                <field name="age"/>
+                <field name="email"/>
+                <field name="phone"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- 학생 폼 뷰 -->
+    <record id="view_bss_student_form" model="ir.ui.view">
+        <field name="name">bss.student.form</field>
+        <field name="model">bss.student</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_create_user_from_contact"
+                        type="object"
+                        string="Create User"
+                        class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <!-- 기본 학생 정보 -->
+                            <field name="name"/>
+                            <field name="student_number" readonly="1"/>
+                            <field name="roll_number"/>
+                            <field name="gender"/>
+                            <field name="dob"/>
+                            <field name="age" readonly="1"/>
+                        </group>
+                        <group>
+                            <!-- 추가 정보 -->
+                            <field name="email"/>
+                            <field name="phone"/>
+                            <field name="class_id"/>
+                            <field name="subject_ids" widget="many2many_tags"/>
+                            <field name="partner_id" readonly="1"/>
+                            <field name="photo" widget="image"/>
+                        </group>
+                    </group>
+
+                    <!-- 탭 영역 -->
+                    <notebook>
+                        <page string="Attendance">
+                            <!-- 학생에 연결된 출결 목록 -->
+                            <field name="attendance_ids">
+                                <list editable="bottom">
+                                    <field name="attendance_number" readonly="1"/>
+                                    <field name="status"/>
+                                    <field name="checkin_time"/>
+                                    <field name="checkout_time"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- 학생 메뉴 클릭 시 열리는 액션 -->
+    <record id="action_bss_student" model="ir.actions.act_window">
+        <field name="name">Students</field>
+        <field name="res_model">bss.student</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

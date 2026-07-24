@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 출결 리스트 뷰 -->
+    <record id="view_bss_attendance_tree" model="ir.ui.view">
+        <field name="name">bss.attendance.tree</field>
+        <field name="model">bss.attendance</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="attendance_number"/>
+                <field name="student_id"/>
+                <field name="status"/>
+                <field name="checkin_time"/>
+                <field name="checkout_time"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- 출결 폼 뷰 -->
+    <record id="view_bss_attendance_form" model="ir.ui.view">
+        <field name="name">bss.attendance.form</field>
+        <field name="model">bss.attendance</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="attendance_number" readonly="1"/>
+                        <field name="student_id"/>
+                        <field name="status"/>
+                        <field name="checkin_time"/>
+                        <field name="checkout_time"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- 출결 액션 -->
+    <record id="action_bss_attendance" model="ir.actions.act_window">
+        <field name="name">Attendance</field>
+        <field name="res_model">bss.attendance</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

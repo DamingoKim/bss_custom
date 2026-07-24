@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem id="menu_bss_student_root" name="Student Management" 
+        sequence="10"
+        web_icon="bss_student,data/icon.png"/>
+
+        <menuitem id="menu_bss_student"
+                  name="Students"
+                  parent="menu_bss_student_root"
+                  action="action_bss_student"
+                  sequence="1"/>
+
+        <menuitem id="menu_bss_class"
+                  name="Classes"
+                  parent="menu_bss_student_root"
+                  action="action_bss_class"
+                  sequence="2"/>
+
+        <menuitem id="menu_bss_subject"
+                  name="Subjects"
+                  parent="menu_bss_student_root"
+                  action="action_bss_subject"
+                  sequence="3"/>
+
+        <menuitem id="menu_bss_attendance"
+                  name="Attendance"
+                  parent="menu_bss_student_root"
+                  action="action_bss_attendance"
+                  sequence="4"/>
+    </data>
+</odoo>

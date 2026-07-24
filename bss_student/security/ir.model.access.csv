@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_bss_student_admin,bss.student.admin,bss_student.model_bss_student,bss_student.group_student_admin,1,1,1,1
+access_bss_attendance_admin,bss.attendance.admin,bss_student.model_bss_attendance,bss_student.group_student_admin,1,1,1,1
+access_bss_class_admin,bss.class.admin,bss_student.model_bss_class,bss_student.group_student_admin,1,1,1,1
+access_bss_subject_admin,bss.subject.admin,bss_student.model_bss_subject,bss_student.group_student_admin,1,1,1,1

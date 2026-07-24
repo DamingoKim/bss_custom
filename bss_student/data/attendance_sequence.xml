@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- 출결 번호 자동 생성 규칙 -->
+        <record id="seq_bss_attendance" model="ir.sequence">
+            <!-- 시퀀스 이름 -->
+            <field name="name">Attendance Number</field>
+
+            <!-- 파이썬에서 사용할 코드 -->
+            <field name="code">bss.attendance.seq</field>
+
+            <!-- 연도/월 포함 prefix -->
+            <field name="prefix">ATD/%(year)s/%(month)s/</field>
+
+            <!-- 숫자 자릿수 -->
+            <field name="padding">4</field>
+
+            <!-- 시작 번호 -->
+            <field name="number_next">1</field>
+
+            <!-- 증가값 -->
+            <field name="number_increment">1</field>
+        </record>
+    </data>
+</odoo>

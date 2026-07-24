@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 과목 리스트 뷰 -->
+    <record id="view_bss_subject_tree" model="ir.ui.view">
+        <field name="name">bss.subject.tree</field>
+        <field name="model">bss.subject</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- 과목 폼 뷰 -->
+    <record id="view_bss_subject_form" model="ir.ui.view">
+        <field name="name">bss.subject.form</field>
+        <field name="model">bss.subject</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- 과목 액션 -->
+    <record id="action_bss_subject" model="ir.actions.act_window">
+        <field name="name">Subjects</field>
+        <field name="res_model">bss.subject</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
