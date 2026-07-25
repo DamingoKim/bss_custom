@@ -213,11 +213,11 @@ Odoo ERP 커스텀 모듈 개발 · 사내 PMS · 영업 목표 관리 · 기업
 
 대부분의 모듈은 **LGPL-3** 라이선스를 따릅니다.
 
-
+<br/>
+<br/>
+<br/>
 
 <div align="center">
-   &nbsp;
-   &nbsp;
   <a href="https://github.com/DamingoKim" style="text-decoration: none;">
     <img src="https://images.seeklogo.com/logo-png/30/2/github-logo-png_seeklogo-304612.png" alt="GitHub" height="28"/>
   </a>
